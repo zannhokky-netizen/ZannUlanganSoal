@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZannBelajar😎 — Generator Soal & Zann AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            surface: '#090d1a',
+            panel: '#11182d',
+            accent: '#6366f1',
+            neon: '#22d3ee'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background: radial-gradient(circle at top, #171f3d 0%, #090d1a 55%, #050811 100%);
+      color: #f1f5f9;
+      min-height: 100vh;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .glass {
+      background: rgba(17, 24, 45, 0.82);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-500 selection:text-white">
+  <!-- Navbar -->
+  <header class="sticky top-0 z-30 glass border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-indigo-500/25 font-black text-slate-950 text-lg">
+          Z
+        </div>
+        <div>
+          <h1 class="font-bold text-lg tracking-tight flex items-center gap-1.5">
+            <span>ZannBelajar</span>
+            <span class="text-base">😎</span>
+          </h1>
+          <p class="text-xs text-slate-400">Bank Soal Kelas 1 SD–12 SMA/SMK &amp; Asisten Zann AI</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="tabSoalBtn" onclick="switchTab('soal')" class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow transition">
+          Generator Soal
+        </button>
+        <button id="tabAiBtn" onclick="switchTab('ai')" class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-700 transition">
+          Zann AI ✨
+        </button>
+        <button onclick="openKeyModal()" class="px-3 py-2 rounded-xl text-xs font-semibold border border-cyan-400/30 bg-cyan-500/10 text-cyan-300 hover:bg-cyan-500/20 transition">
+          🔑 API Key
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+    <!-- TAB 1: GENERATOR SOAL -->
+    <section id="panelSoal" class="space-y-6">
+      <div class="glass rounded-2xl p-5 md:p-6 shadow-xl space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-bold text-white">Generator Soal &amp; Mode Ujian</h2>
+            <p class="text-sm text-slate-400">Kunci jawaban disembunyikan selama mengerjakan dan baru terbuka setelah klik Submit.</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button type="button" onclick="setJenjangPreset('SD')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-indigo-600/40 border border-slate-700">SD (1–6)</button>
+            <button type="button" onclick="setJenjangPreset('SMP')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-indigo-600/40 border border-slate-700">SMP (7–9)</button>
+            <button type="button" onclick="setJenjangPreset('SMA')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-indigo-600/40 border border-slate-700">SMA/SMK (10–12)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Kelas / Jenjang</label>
+            <select id="kelasSelect" class="w-full rounded-xl bg-slate-900/90 border border-slate-700 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500">
+              <option>Kelas 1 SD</option>
+              <option>Kelas 2 SD</option>
+              <option>Kelas 3 SD</option>
+              <option>Kelas 4 SD</option>
+              <option>Kelas 5 SD</option>
+              <option>Kelas 6 SD</option>
+              <option selected>Kelas 7 SMP</option>
+              <option>Kelas 8 SMP</option>
+              <option>Kelas 9 SMP</option>
+              <option>Kelas 10 SMA/SMK</option>
+              <option>Kelas 11 SMA/SMK</option>
+              <option>Kelas 12 SMA/SMK</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Mata Pelajaran</label>
+            <select id="mapelSelect" class="w-full rounded-xl bg-slate-900/90 border border-slate-700 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500">
+              <option>Matematika</option>
+              <option>IPA</option>
+              <option>Bahasa Inggris</option>
+              <option>Bahasa Indonesia</option>
+              <option>Pendidikan Pancasila</option>
+              <option>IPS</option>
+              <option>Informatika (TIK)</option>
+              <option>Bahasa Sunda</option>
+              <option>PJOK</option>
+              <option>Pendidikan Agama</option>
+              <option>Mapel Lainnya</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Jumlah Soal PG (1–50)</label>
+            <input id="jumlahPgInput" type="number" min="1" max="50" value="10" class="w-full rounded-xl bg-slate-900/90 border border-slate-700 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500" />
+          </div>
+
+          <div class="flex flex-col justify-end">
+            <label class="flex items-center gap-2.5 rounded-xl bg-slate-900/90 border border-slate-700 px-3.5 py-2.5 cursor-pointer select-none">
+              <input id="pakaiUraianCheckbox" type="checkbox" class="w-4 h-4 accent-indigo-500 rounded" />
+              <span class="text-sm font-medium text-slate-200">Sertakan Soal Uraian</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Quick Prompts -->
+        <div>
+          <span class="block text-xs font-semibold text-slate-400 mb-2">Perintah Cepat (Tanpa Perlu Kisi-Kisi Detail):</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="applyQuickPrompt('Buatkan soal ulangan harian sesuai materi kelas dan mapel yang dipilih')" class="px-3 py-1.5 rounded-lg text-xs bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700/80">
+              Buatkan soal ulangan harian
+            </button>
+            <button type="button" onclick="applyQuickPrompt('Buatkan latihan soal PTS/STS dengan variasi soal cerita dan pemahaman konsep')" class="px-3 py-1.5 rounded-lg text-xs bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700/80">
+              Latihan soal PTS / STS
+            </button>
+            <button type="button" onclick="applyQuickPrompt('Buatkan latihan soal PAS/SAS lengkap dengan soal penalaran')" class="px-3 py-1.5 rounded-lg text-xs bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700/80">
+              Latihan soal PAS / SAS
+            </button>
+          </div>
+        </div>
+
+        <!-- Kisi-kisi Teks & Screenshot -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2">
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Permintaan Singkat / Kisi-Kisi Materi (Opsional)</label>
+            <textarea id="kisiKisiInput" rows="3" placeholder="Contoh: 'Buatkan soal ulangan mtk' atau tempel kisi-kisi materi di sini..." class="w-full rounded-xl bg-slate-900/90 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Screenshot Kisi-Kisi (Upload / Paste)</label>
+            <div class="rounded-xl border border-dashed border-slate-600 bg-slate-900/60 p-3 text-center space-y-2">
+              <input id="screenshotInput" type="file" accept="image/*" onchange="handleScreenshotUpload(event)" class="block w-full text-xs text-slate-400 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-500" />
+              <div id="screenshotPreviewWrap" class="hidden">
+                <img id="screenshotPreviewImg" alt="Preview kisi-kisi" class="max-h-24 mx-auto rounded-lg border border-slate-700" />
+                <button type="button" onclick="clearScreenshot()" class="mt-1 text-[11px] text-rose-400 hover:underline">Hapus gambar</button>
+              </div>
+              <p class="text-[11px] text-slate-400">Bisa juga tekan Ctrl+V / paste gambar ke halaman.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <p id="soalStatusText" class="text-xs text-slate-400"></p>
+          <button id="generateSoalBtn" onclick="generateSoal()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 hover:opacity-95 font-semibold text-sm text-white shadow-lg shadow-indigo-600/25 transition">
+            Buat Paket Soal Sekarang
+          </button>
+        </div>
+      </div>
+
+      <!-- Area Ujian Aktif -->
+      <div id="examContainer" class="hidden glass rounded-2xl p-5 md:p-6 shadow-xl space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+          <div>
+            <span id="examBadge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 mb-1"></span>
+            <h3 id="examTitle" class="text-lg font-bold text-white">Lembar Latihan Soal</h3>
+          </div>
+          <button id="submitExamBtn" onclick="submitExam()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 font-semibold text-sm text-white transition">
+            Submit &amp; Lihat Hasil
+          </button>
+        </div>
+
+        <div id="questionsList" class="space-y-5"></div>
+
+        <div id="resultSummary" class="hidden rounded-2xl border border-emerald-500/30 bg-emerald-950/25 p-5 space-y-2">
+          <h4 class="text-lg font-bold text-emerald-300">Hasil Ujian &amp; Pembahasan</h4>
+          <p id="scoreText" class="text-base font-semibold text-white"></p>
+          <p id="resultNoteText" class="text-xs text-slate-300"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ZANN AI -->
+    <section id="panelAi" class="hidden">
+      <div class="glass rounded-2xl p-5 md:p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <h2 class="text-xl font-bold text-white">Zann AI ✨</h2>
+            <p class="text-xs text-slate-400">Tanya jawab pelajaran, matematika, game, coding, prompt, dan buat gambar.</p>
+          </div>
+          <label class="flex items-center gap-2 text-xs font-medium text-cyan-300 bg-cyan-500/10 border border-cyan-400/25 px-3 py-1.5 rounded-xl cursor-pointer">
+            <input id="imageModeToggle" type="checkbox" class="accent-cyan-400" />
+            <span>Mode Buat Gambar</span>
+          </label>
+        </div>
+
+        <div id="chatMessages" class="h-[420px] overflow-y-auto space-y-3 pr-1">
+          <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 text-sm text-slate-200 max-w-2xl">
+            Halo! Aku <span class="font-bold text-cyan-300">Zann AI</span>. Silakan tanya apa saja—mulai dari soal pelajaran, matematika, strategi game, ide prompt, atau aktifkan <b>Mode Buat Gambar</b> untuk membuat gambar dari deskripsi teks.
+          </div>
+        </div>
+
+        <div class="flex gap-2 pt-2 border-t border-slate-800">
+          <input id="aiPromptInput" type="text" onkeydown="if(event.key==='Enter') sendAiMessage()" placeholder="Ketik pertanyaan atau deskripsi gambar..." class="flex-1 rounded-xl bg-slate-900/90 border border-slate-700 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+          <button onclick="sendAiMessage()" class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition">
+            Kirim
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal API Key -->
+  <div id="keyModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-2xl max-w-md w-full p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-base text-white">Pengaturan Gemini API Key</h3>
+        <button onclick="closeKeyModal()" class="text-slate-400 hover:text-white text-sm">✕</button>
+      </div>
+      <p class="text-xs text-slate-300 leading-relaxed">
+        API key disimpan lokal di browser perangkat ini (`localStorage`) untuk fitur AI &amp; baca screenshot kisi-kisi. Tanpa API key pun generator soal dasar tetap bisa dipakai sebagai latihan cepat.
+      </p>
+      <input id="apiKeyInput" type="password" placeholder="Tempel Gemini API Key di sini..." class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500" />
+      <div class="flex justify-end gap-2">
+        <button onclick="clearApiKey()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Hapus</button>
+        <button onclick="saveApiKey()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-500">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'zannbelajar_gemini_api_key';
+    let screenshotBase64 = null;
+    let screenshotMimeType = 'image/png';
+    let currentQuestions = { pg: [], uraian: [] };
+    let isSubmitted = false;
+
+    function getApiKey() {
+      return localStorage.getItem(STORAGE_KEY) || '';
+    }
+
+    function openKeyModal() {
+      document.getElementById('apiKeyInput').value = getApiKey();
+      document.getElementById('keyModal').classList.remove('hidden');
+    }
+
+    function closeKeyModal() {
+      document.getElementById('keyModal').classList.add('hidden');
+    }
+
+    function saveApiKey() {
+      const val = document.getElementById('apiKeyInput').value.trim();
+      if (val) {
+        localStorage.setItem(STORAGE_KEY, val);
+      } else {
+        localStorage.removeItem(STORAGE_KEY);
+      }
+      closeKeyModal();
+      updateStatusText('API Key diperbarui.');
+    }
+
+    function clearApiKey() {
+      localStorage.removeItem(STORAGE_KEY);
+      document.getElementById('apiKeyInput').value = '';
+      closeKeyModal();
+      updateStatusText('API Key dihapus.');
+    }
+
+    function updateStatusText(msg) {
+      document.getElementById('soalStatusText').textContent = msg;
+    }
+
+    function switchTab(tab) {
+      const isSoal = tab === 'soal';
+      document.getElementById('panelSoal').classList.toggle('hidden', !isSoal);
+      document.getElementById('panelAi').classList.toggle('hidden', isSoal);
+
+      document.getElementById('tabSoalBtn').className = isSoal
+        ? 'px-3.5 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow transition'
+        : 'px-3.5 py-2 rounded-xl text-sm font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-700 transition';
+
+      document.getElementById('tabAiBtn').className = !isSoal
+        ? 'px-3.5 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow transition'
+        : 'px-3.5 py-2 rounded-xl text-sm font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-700 transition';
+    }
+
+    function setJenjangPreset(jenjang) {
+      const select = document.getElementById('kelasSelect');
+      if (jenjang === 'SD') select.value = 'Kelas 5 SD';
+      if (jenjang === 'SMP') select.value = 'Kelas 8 SMP';
+      if (jenjang === 'SMA') select.value = 'Kelas 11 SMA/SMK';
+    }
+
+    function applyQuickPrompt(text) {
+      document.getElementById('kisiKisiInput').value = text;
+    }
+
+    function setScreenshotFromFile(file) {
+      if (!file || !file.type.startsWith('image/')) return;
+      screenshotMimeType = file.type;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const result = String(reader.result || '');
+        screenshotBase64 = result.split(',')[1] || null;
+        document.getElementById('screenshotPreviewImg').src = result;
+        document.getElementById('screenshotPreviewWrap').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleScreenshotUpload(e) {
+      const file = e.target.files?.[0];
+      if (file) setScreenshotFromFile(file);
+    }
+
+    function clearScreenshot() {
+      screenshotBase64 = null;
+      document.getElementById('screenshotInput').value = '';
+      document.getElementById('screenshotPreviewWrap').classList.add('hidden');
+    }
+
+    window.addEventListener('paste', (e) => {
+      const items = e.clipboardData?.items || [];
+      for (const item of items) {
+        if (item.type && item.type.startsWith('image/')) {
+          const file = item.getAsFile();
+          if (file) {
+            setScreenshotFromFile(file);
+            updateStatusText('Screenshot kisi-kisi berhasil di-paste.');
+          }
+          break;
+        }
+      }
+    });
+
+    function buildLocalFallbackQuestions({ kelas, mapel, jumlahPG, pakaiUraian, kisiKisi }) {
+      const topik = kisiKisi.trim() || `Materi ${mapel} ${kelas}`;
+      const pg = [];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      for (let i = 1; i <= jumlahPG; i++) {
+        const baseOptions = [
+          `Pernyataan paling tepat terkait "${topik}" pada ${mapel} ${kelas}`,
+          `Pernyataan yang kurang tepat mengenai "${topik}"`,
+          `Contoh yang tidak sesuai aturan ${mapel} untuk ${kelas}`,
+          `Kesimpulan keliru dari konsep "${topik}"`
+        ];
+        const correctIdx = (i - 1) % 4;
+        const rotated = [...baseOptions];
+        const tmp = rotated[0];
+        rotated[0] = rotated[correctIdx];
+        rotated[correctIdx] = tmp;
+
+        pg.push({
+          id: i,
+          pertanyaan: `[${kelas} • ${mapel}] Soal #${i}: Manakah jawaban yang paling sesuai untuk topik "${topik}"?`,
+          pilihan: {
+            A: rotated[0],
+            B: rotated[1],
+            C: rotated[2],
+            D: rotated[3]
+          },
+          jawaban_benar: letters[correctIdx],
+          pembahasan: `Jawaban ${letters[correctIdx]} tepat karena sesuai dengan konsep dasar "${topik}" di tingkat ${kelas}.`
+        });
+      }
+
+      const uraian = [];
+      if (pakaiUraian) {
+        const count = Math.min(5, Math.max(2, Math.ceil(jumlahPG / 10)));
+        for (let u = 1; u <= count; u++) {
+          uraian.push({
+            id: u,
+            pertanyaan: `Soal Uraian #${u}: Jelaskan secara singkat konsep "${topik}" pada mata pelajaran ${mapel} (${kelas}) beserta satu contohnya!`,
+            poin_jawaban: `Sebutkan pengertian utama "${topik}", penjelasan langkah/alasan, dan contoh relevan untuk ${kelas}.`
+          });
+        }
+      }
+
+      return { pg, uraian };
+    }
+
+    async function callGeminiBatch({ apiKey, kelas, mapel, startNum, batchCount, pakaiUraianInBatch, kisiKisi }) {
+      const promptText = [
+        `Buatkan ${batchCount} soal pilihan ganda (nomor ${startNum} sampai ${startNum + batchCount - 1}) untuk mata pelajaran ${mapel}, jenjang ${kelas}.`,
+        kisiKisi ? `Acuan perintah / kisi-kisi: ${kisiKisi}` : 'Buat soal latihan yang sesuai kurikulum dan tingkat kelas.',
+        pakaiUraianInBatch ? 'Sertakan juga 2 soal uraian singkat pada batch ini.' : 'Jangan sertakan soal uraian.',
+        'Kembalikan HANYA JSON valid dengan format:',
+        '{"pg":[{"id":1,"pertanyaan":"...","pilihan":{"A":"...","B":"...","C":"...","D":"..."},"jawaban_benar":"A","pembahasan":"..."}],"uraian":[{"id":1,"pertanyaan":"...","poin_jawaban":"..."}]}'
+      ].join('\n');
+
+      const parts = [{ text: promptText }];
+      if (screenshotBase64) {
+        parts.push({
+          inlineData: {
+            mimeType: screenshotMimeType,
+            data: screenshotBase64
+          }
+        });
+      }
+
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts }],
+          generationConfig: {
+            responseMimeType: 'application/json',
+            temperature: 0.5
+          }
+        })
+      });
+
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData?.error?.message || `HTTP ${res.status}`);
+      }
+
+      const data = await res.json();
+      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+      return JSON.parse(rawText);
+    }
+
+    async function generateSoal() {
+      const kelas = document.getElementById('kelasSelect').value;
+      const mapel = document.getElementById('mapelSelect').value;
+      const rawJumlah = parseInt(document.getElementById('jumlahPgInput').value, 10) || 10;
+      const jumlahPG = Math.min(50, Math.max(1, rawJumlah));
+      document.getElementById('jumlahPgInput').value = jumlahPG;
+
+      const pakaiUraian = document.getElementById('pakaiUraianCheckbox').checked;
+      const kisiKisi = document.getElementById('kisiKisiInput').value;
+      const apiKey = getApiKey();
+      const btn = document.getElementById('generateSoalBtn');
+
+      btn.disabled = true;
+      btn.textContent = 'Menyiapkan Soal...';
+      updateStatusText('Sedang menyusun soal...');
+
+      try {
+        let collectedPg = [];
+        let collectedUraian = [];
+
+        if (!apiKey) {
+          const fallback = buildLocalFallbackQuestions({ kelas, mapel, jumlahPG, pakaiUraian, kisiKisi });
+          collectedPg = fallback.pg;
+          collectedUraian = fallback.uraian;
+          updateStatusText('Mode latihan lokal aktif (masukkan Gemini API Key untuk soal AI penuh & baca screenshot).');
+        } else {
+          const batchSize = 15;
+          let currentId = 1;
+          for (let start = 1; start <= jumlahPG; start += batchSize) {
+            const count = Math.min(batchSize, jumlahPG - start + 1);
+            const includeUraianNow = pakaiUraian && start === 1;
+            updateStatusText(`Membuat soal ${start}–${start + count - 1} dari ${jumlahPG}...`);
+
+            const batchResult = await callGeminiBatch({
+              apiKey,
+              kelas,
+              mapel,
+              startNum: start,
+              batchCount: count,
+              pakaiUraianInBatch: includeUraianNow,
+              kisiKisi
+            });
+
+            if (Array.isArray(batchResult.pg)) {
+              for (const q of batchResult.pg) {
+                collectedPg.push({
+                  id: currentId++,
+                  pertanyaan: q.pertanyaan || '',
+                  pilihan: q.pilihan || { A: '', B: '', C: '', D: '' },
+                  jawaban_benar: ['A', 'B', 'C', 'D'].includes(q.jawaban_benar) ? q.jawaban_benar : 'A',
+                  pembahasan: q.pembahasan || ''
+                });
+              }
+            }
+
+            if (Array.isArray(batchResult.uraian) && batchResult.uraian.length > 0) {
+              collectedUraian = collectedUraian.concat(batchResult.uraian);
+            }
+          }
+          updateStatusText(`Selesai! ${collectedPg.length} soal PG siap dikerjakan.`);
+        }
+
+        currentQuestions = {
+          pg: collectedPg.slice(0, jumlahPG),
+          uraian: collectedUraian
+        };
+        isSubmitted = false;
+        renderExamSheet({ kelas, mapel });
+      } catch (err) {
+        updateStatusText(`Gagal membuat soal AI: ${err.message}. Memakai soal cadangan lokal.`);
+        const fallback = buildLocalFallbackQuestions({ kelas, mapel, jumlahPG, pakaiUraian, kisiKisi });
+        currentQuestions = fallback;
+        isSubmitted = false;
+        renderExamSheet({ kelas, mapel });
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Buat Paket Soal Sekarang';
+      }
+    }
+
+    function renderExamSheet({ kelas, mapel }) {
+      const container = document.getElementById('examContainer');
+      const list = document.getElementById('questionsList');
+      const summary = document.getElementById('resultSummary');
+      const submitBtn = document.getElementById('submitExamBtn');
+
+      container.classList.remove('hidden');
+      summary.classList.add('hidden');
+      submitBtn.classList.remove('hidden');
+      document.getElementById('examBadge').textContent = `${kelas} • ${mapel}`;
+      document.getElementById('examTitle').textContent = `Lembar Ujian (${currentQuestions.pg.length} PG${currentQuestions.uraian.length ? ` + ${currentQuestions.uraian.length} Uraian` : ''})`;
+
+      let html = '';
+
+      currentQuestions.pg.forEach((q, idx) => {
+        const opts = ['A', 'B', 'C', 'D']
+          .map((letter) => `
+            <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-900/75 border border-slate-800 hover:border-indigo-500/50 cursor-pointer text-sm">
+              <input type="radio" name="pg_${idx}" value="${letter}" class="mt-1 accent-indigo-500" />
+              <span><strong class="text-cyan-300">${letter}.</strong> ${escapeHtml(q.pilihan?.[letter] || '')}</span>
+            </label>
+          `)
+          .join('');
+
+        html += `
+          <div class="rounded-2xl bg-slate-900/50 border border-slate-800 p-4 space-y-3">
+            <p class="font-semibold text-sm text-white">${q.id}. ${escapeHtml(q.pertanyaan)}</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">${opts}</div>
+            <div id="review_pg_${idx}" class="hidden rounded-xl bg-slate-950/90 border border-slate-700/80 p-3 text-xs space-y-1"></div>
+          </div>
+        `;
+      });
+
+      currentQuestions.uraian.forEach((u, uIdx) => {
+        html += `
+          <div class="rounded-2xl bg-indigo-950/20 border border-indigo-500/25 p-4 space-y-3">
+            <span class="inline-block text-[11px] font-semibold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300">URAIAN</span>
+            <p class="font-semibold text-sm text-white">${uIdx + 1}. ${escapeHtml(u.pertanyaan)}</p>
+            <textarea id="uraian_ans_${uIdx}" rows="3" placeholder="Tulis jawaban uraianmu di sini..." class="w-full rounded-xl bg-slate-900 border border-slate-700 p-3 text-sm text-white focus:outline-none focus:border-indigo-500"></textarea>
+            <div id="review_uraian_${uIdx}" class="hidden rounded-xl bg-slate-950/90 border border-indigo-500/30 p-3 text-xs text-slate-200"></div>
+          </div>
+        `;
+      });
+
+      list.innerHTML = html;
+      container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function submitExam() {
+      if (isSubmitted) return;
+      isSubmitted = true;
+
+      let benar = 0;
+      const totalPg = currentQuestions.pg.length;
+
+      currentQuestions.pg.forEach((q, idx) => {
+        const selected = document.querySelector(`input[name="pg_${idx}"]:checked`)?.value || '';
+        const isCorrect = selected === q.jawaban_benar;
+        if (isCorrect) benar++;
+
+        const reviewEl = document.getElementById(`review_pg_${idx}`);
+        reviewEl.classList.remove('hidden');
+        reviewEl.innerHTML = `
+          <p class="${isCorrect ? 'text-emerald-400 font-semibold' : 'text-rose-400 font-semibold'}">
+            Jawabanmu: ${selected || 'Tidak dijawab'} • Kunci: ${q.jawaban_benar} (${isCorrect ? 'Benar' : 'Kurang Tepat'})
+          </p>
+          <p class="text-slate-300">${escapeHtml(q.pembahasan || '')}</p>
+        `;
+      });
+
+      currentQuestions.uraian.forEach((u, uIdx) => {
+        const userAns = document.getElementById(`uraian_ans_${uIdx}`)?.value.trim() || '(Belum diisi)';
+        const revU = document.getElementById(`review_uraian_${uIdx}`);
+        revU.classList.remove('hidden');
+        revU.innerHTML = `
+          <p class="text-indigo-300 font-semibold mb-1">Poin Kunci Jawaban:</p>
+          <p class="mb-1.5">${escapeHtml(u.poin_jawaban || '')}</p>
+          <p class="text-slate-400">Jawabanmu: ${escapeHtml(userAns)}</p>
+        `;
+      });
+
+      const nilai = totalPg > 0 ? Math.round((benar / totalPg) * 100) : 100;
+      document.getElementById('scoreText').textContent = `Skor Pilihan Ganda: ${benar} / ${totalPg} benar (Nilai: ${nilai})`;
+      document.getElementById('resultNoteText').textContent = currentQuestions.uraian.length
+        ? 'Bandingkan jawaban uraianmu dengan poin kunci jawaban di bawah tiap soal.'
+        : 'Kunci jawaban dan pembahasan kini telah ditampilkan.';
+      document.getElementById('resultSummary').classList.remove('hidden');
+      document.getElementById('submitExamBtn').classList.add('hidden');
+      document.getElementById('resultSummary').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function appendChatBubble(role, contentHtml) {
+      const box = document.getElementById('chatMessages');
+      const wrap = document.createElement('div');
+      wrap.className = role === 'user' ? 'flex justify-end' : 'flex justify-start';
+      wrap.innerHTML = `
+        <div class="${role === 'user'
+          ? 'bg-indigo-600 text-white rounded-2xl rounded-tr-sm px-4 py-3 text-sm max-w-xl'
+          : 'bg-slate-900/90 border border-slate-800 text-slate-100 rounded-2xl rounded-tl-sm px-4 py-3 text-sm max-w-2xl space-y-2'}">
+          ${contentHtml}
+        </div>
+      `;
+      box.appendChild(wrap);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function sendAiMessage() {
+      const input = document.getElementById('aiPromptInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const isImageMode = document.getElementById('imageModeToggle').checked;
+      input.value = '';
+      appendChatBubble('user', `${escapeHtml(text)}${isImageMode ? ' <span class="text-xs opacity-80">[Buat Gambar]</span>' : ''}`);
+
+      const apiKey = getApiKey();
+      if (!apiKey) {
+        appendChatBubble('ai', 'Masukkan <b>Gemini API Key</b> terlebih dahulu lewat tombol <b>🔑 API Key</b> di kanan atas agar Zann AI bisa membalas pertanyaan atau membuat gambar.');
+        return;
+      }
+
+      try {
+        if (isImageMode) {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${encodeURIComponent(apiKey)}`;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              instances: [{ prompt: text }],
+              parameters: { sampleCount: 1 }
+            })
+          });
+          const data = await res.json();
+          const b64 = data?.predictions?.[0]?.bytesBase64Encoded;
+          if (!b64) {
+            throw new Error(data?.error?.message || 'Gambar tidak berhasil dibuat.');
+          }
+          const imgSrc = `data:image/png;base64,${b64}`;
+          appendChatBubble('ai', `
+            <img src="${imgSrc}" alt="${escapeHtml(text)}" class="rounded-xl max-w-xs border border-slate-700" />
+            <a href="${imgSrc}" download="zann-ai-gambar.png" class="inline-block text-xs text-cyan-300 underline">Download Gambar</a>
+          `);
+        } else {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              systemInstruction: {
+                parts: [{ text: 'Kamu adalah Zann AI, asisten pintar serba bisa di aplikasi ZannBelajar. Jawab dengan jelas, tepat, ramah, dan terstruktur dalam bahasa Indonesia.' }]
+              },
+              contents: [{ role: 'user', parts: [{ text }] }]
+            })
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data?.error?.message || `HTTP ${res.status}`);
+          const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Tidak ada respons.';
+          appendChatBubble('ai', `<div class="whitespace-pre-line">${escapeHtml(reply)}</div>`);
+        }
+      } catch (err) {
+        appendChatBubble('ai', `<span class="text-rose-400">Error: ${escapeHtml(err.message)}</span>`);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
